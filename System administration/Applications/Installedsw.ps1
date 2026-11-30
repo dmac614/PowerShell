@@ -7,5 +7,5 @@ function listInstalledSoftware(){
 
 }
 
-listInstalledSoftware | ft DisplayName,DisplayVersion,InstallLocation, UninstallString
+listInstalledSoftware | Sort-Object displayname | ft DisplayName,DisplayVersion,InstallLocation, UninstallString
 listInstalledSoftware | Sort-Object displayname | ft DisplayName,UninstallString
