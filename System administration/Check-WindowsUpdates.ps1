@@ -8,10 +8,8 @@ Install Windows updates. The verbose output is displayed on the screen and saved
 .NOTES
 Author: Daniel Macdonald
 #>  
-    $LogFile = "Test.log"
-    $TempFolder = "$env:LOCALAPPDATA\Temp"
-    $LocalAppData = "$env:LOCALAPPDATA"
-
+    $LogFile = "UpdatesOutput.log"
+    $TempFolder = "$env:TEMP"
 
 #region
     <#  
@@ -94,6 +92,6 @@ Author: Daniel Macdonald
         }
         else {
             # Incase appdata\local\temp does not exist
-            Install-WindowsUpdate -AcceptAll -Verbose 4>&1 | Tee-Object -FilePath ( ("$TempFolder\$LogFile") -or ("$LocalAppData\$LogFile") )
+            Install-WindowsUpdate -AcceptAll -Verbose 4>&1 | Tee-Object -FilePath ( ("$TempFolder\$LogFile") )
         }
 #endregion
