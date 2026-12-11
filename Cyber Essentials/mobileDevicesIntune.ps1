@@ -5,12 +5,22 @@ $zipFolder = get-childitem -Path $downloads | Where-Object { $_.name -match "Dev
 $destinationFolder = $downloads
 function ExtractCSV {
     Expand-Archive -Path $zipFolder -DestinationPath $destinationFolder
+    Remove-Item -Path $zipFolder
 }
 
 ExtractCSV
 
 # Identify the extracted file and import it as a CSV
-$devicesCSV = get-childitem -Path $downloads | Where-Object { $_.name -match "DevicesWithInventory" -and $_.Extension -eq '.csv'} | Sort-Object LastWriteTime | Select-Object -Last 1
+$devicesCSV = get-childitem -Path $downloads | Where-Object { $_.name -match "DevicesWithInventory" -and $_.Extension -eq '.csv'}
+
+if ($oneCSV){
+    $devicesCSV | Sort-Object LastWriteTime | Select-Object -Last 1
+    
+} elseif ($twoCSVs){
+    $devicesCSV | Sort-Object LastWriteTime | Select-Object -Last 2
+}
+
+
 
 $importDevicesCSV = Import-Csv -Path $devicesCSV | Select-Object -Property "Manufacturer","OS","OS version","Model"
 
