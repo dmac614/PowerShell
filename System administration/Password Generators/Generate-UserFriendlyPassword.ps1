@@ -18,7 +18,7 @@ Author: Daniel Macdonald
 param( $Num = '0'..'9' )
     
     # This file contains the words to generate passwords with
-    $Content = Get-Content -Path ".\WordList.txt"
+    $Content = Get-Content -Path "C:\PowerShell Dev\PowerShell\System administration\Password Generators\WordList.txt"
     
     # Password criteria
     $FourLetters = $Content | Where-Object { $_.Length -eq 4 } | Get-Random
