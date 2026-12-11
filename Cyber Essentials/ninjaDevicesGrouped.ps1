@@ -1,5 +1,5 @@
 $downloads = "${env:USERPROFILE}\Downloads\"
-$ninjaDevicesFile = Get-ChildItem $downloads | Where-Object { $_.Name -match 'devices' } | Sort-Object LastWriteTime | Select-Object -Last 1
+$ninjaDevicesFile = Get-ChildItem $downloads | Where-Object { $_.BaseName -match '^Devices \(\d+\)$' } | Sort-Object LastWriteTime |  Select-Object -Last 1
 
 # Devices CSV -- import the objects
 $devices = Import-Csv -Path $ninjaDevicesFile.FullName | Select-Object "Organization","Device Role","OS Name","OS Build Number","OS Release Id","Device Make","Device Model","System Name"
