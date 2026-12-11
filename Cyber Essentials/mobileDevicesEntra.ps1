@@ -1,7 +1,7 @@
 $downloads = "${env:USERPROFILE}\Downloads\"
 
 
-$entraDevices = get-childitem -Path $downloads | Where-Object { $_.name -match "exportDevices_"} | Sort-Object LastWriteTime | Select-Object -Last 2
+$entraDevices = get-childitem -Path $downloads | Where-Object { $_.name -match "exportDevices_"} | Sort-Object LastWriteTime | Select-Object -Last 1
 
 $importDevicesCSV = Import-Csv -Path $entraDevices | Select-Object -Property "displayName","operatingSystem","operatingSystemVersion"
 
